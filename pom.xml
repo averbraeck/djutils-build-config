@@ -8,6 +8,7 @@
   <version>0.1</version>
   <name>Configuration files for all Java projects</name>
   <description>Default configuration files for all Java projects</description>
+  <url>https://djutils.org</url>
 
   <properties>
     <jdk.version>17</jdk.version>
