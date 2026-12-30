@@ -1,4 +1,6 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>org.djutils</groupId>
@@ -10,28 +12,129 @@
   <properties>
     <jdk.version>17</jdk.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.gpg.version>3.2.8</maven.gpg.version>
+    <maven.deploy.version>3.2.0</maven.deploy.version>
     <central-maven.version>0.12.0</central-maven.version>
   </properties>
-  
+
   <build>
     <resources>
       <resource>
         <directory>src/main/resources</directory>
       </resource>
     </resources>
-
-    <plugins>
-      <plugin>
-        <groupId>org.sonatype.central</groupId>
-        <artifactId>central-publishing-maven-plugin</artifactId>
-        <version>${central-maven.version}</version>
-        <extensions>true</extensions>
-        <configuration>
-          <publishingServerId>central</publishingServerId>
-          <autoPublish>true</autoPublish>
-        </configuration>
-      </plugin>
-    </plugins>
   </build>
-    
+
+  <!-- Profiles for deployment -->
+
+  <profiles>
+    <profile>
+
+      <id>release</id>
+
+      <build>
+
+        <plugins>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>${central-maven.version}</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>true</autoPublish>
+            </configuration>
+          </plugin>
+
+          <plugin>
+            <artifactId>maven-deploy-plugin</artifactId>
+            <version>${maven.deploy.version}</version>
+          </plugin>
+
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>${maven.gpg.version}</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+                <configuration>
+                  <!-- do not ask for passphrase manually -->
+                  <gpgArguments>
+                    <arg>--pinentry-mode</arg>
+                    <arg>loopback</arg>
+                  </gpgArguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+
+        </plugins>
+        
+      </build>
+      
+    </profile>
+  </profiles>
+
+  <scm>
+    <connection>scm:git:git://github.com/averbraeck/djutils-build-config.git</connection>
+    <developerConnection>scm:git:ssh://github.com:averbraeck/djutils-build-config.git</developerConnection>
+    <url>https://github.com/averbraeck/djutils-build-config/tree/master</url>
+  </scm>
+
+  <licenses>
+    <license>
+      <name>BSD 3-Clause license</name>
+      <url>https://opensource.org/licenses/BSD-3-Clause</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  
+  <developers>
+    <developer>
+      <id>averbraeck</id>
+      <name>Alexander Verbraeck</name>
+      <email>a.verbraeck@gmail.com</email>
+      <organization>Delft University of Technology, the Netherlands</organization>
+      <organizationUrl>https://www.simulation.tudelft.nl</organizationUrl>
+      <timezone>1</timezone>
+      <roles>
+        <role>architect</role>
+        <role>developer</role>
+        <role>maintainance</role>
+      </roles>
+    </developer>
+
+    <developer>
+      <id>pknoppers</id>
+      <name>Peter Knoppers</name>
+      <email>buttonius@gmail.com</email>
+      <timezone>1</timezone>
+      <roles>
+        <role>architect</role>
+        <role>developer</role>
+        <role>maintainance</role>
+      </roles>
+    </developer>
+
+    <developer>
+      <id>wjschakel</id>
+      <name>Wouter Schakel</name>
+      <email>w.j.schakel@tudelft.nl</email>
+      <url>https://www.tudelft.nl/staff/w.j.schakel/</url>
+      <organization>Delft University of Technology, the Netherlands</organization>
+      <organizationUrl>https://www.citg.tudelft.nl</organizationUrl>
+      <timezone>1</timezone>
+      <roles>
+        <role>architect</role>
+        <role>developer</role>
+        <role>maintainance</role>
+      </roles>
+    </developer>
+  </developers>
+
 </project>
